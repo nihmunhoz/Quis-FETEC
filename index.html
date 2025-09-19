@@ -122,6 +122,67 @@
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
             animation: fadeIn 1.5s ease-in-out;
         }
+        canvas {
+            background-color: #0e0e1a;
+            border: 2px solid #66fcf1;
+            box-shadow: 0 0 15px #66fcf1;
+            margin: 2rem auto;
+            touch-action: none;
+        }
+        .memory-game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .memory-card {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            color: #0b0c10;
+        }
+        .memory-card-front {
+            background-color: #66fcf1;
+        }
+        .memory-card-back {
+            background-color: #1a1a2e;
+            border: 2px solid #66fcf1;
+            transform: rotateY(180deg);
+        }
+        /* Asteroid Shooter Game */
+        .game-canvas-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 2rem auto;
+            border: 2px solid #66fcf1;
+            box-shadow: 0 0 15px #66fcf1;
+            background-color: #0e0e1a;
+            overflow: hidden;
+        }
     </style>
 </head>
 <body class="bg-gray-900 text-white">
@@ -135,7 +196,36 @@
             </p>
             <button class="button" onclick="startTest()">Iniciar Missão</button>
             <div class="mt-8 opacity-70 flex justify-center">
-                <img src="https://placehold.co/600x400/13141a/66fcf1?text=Imagem+da+Missao+Espacial" alt="Imagem da Missão Espacial" class="result-image">
+                <img src="https://s2-cbn.glbimg.com/4IF0_nS3yCePHOKTceBPez74lRk=/0x0:1000x625/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_d975fad146a14bbfad9e763717b09688/internal_photos/bs/2024/u/f/JA4gRhQDARfqfQl37f7A/shutterstock-540015799.jpg" alt="Imagem da Missão Espacial" class="result-image">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tela de Input do Nome -->
+    <div id="name-input-screen" class="container hidden">
+        <div class="card">
+            <h2 class="text-2xl font-bold font-orbitron mb-4 text-teal-300">Inicie a sua Missão!</h2>
+            <p class="mb-4">Para começar a sua jornada, digite seu nome de astronauta:</p>
+            <input type="text" id="username-input" class="input-text" placeholder="Seu nome">
+            <button class="button mt-4 w-full" id="start-mission-button" onclick="startMission()">Iniciar Missão</button>
+        </div>
+    </div>
+
+    <!-- Telas de Tutorial (Dinâmicas) -->
+    <div id="tutorial-screen" class="container hidden">
+        <div class="card">
+            <h2 id="tutorial-title" class="text-2xl font-bold font-orbitron mb-4 text-teal-300"></h2>
+            <p id="tutorial-text" class="text-lg mb-6"></p>
+            <button class="button" onclick="startGame()">Próximo</button>
+        </div>
+    </div>
+
+    <!-- Telas de Jogo (Dinâmicas) -->
+    <div id="game-screen" class="container hidden">
+        <div class="card">
+            <h2 id="game-title" class="text-2xl font-bold font-orbitron mb-4 text-teal-300"></h2>
+            <div id="game-content" class="flex justify-center items-center flex-col">
+                <!-- Conteúdo do jogo será injetado aqui -->
             </div>
         </div>
     </div>
@@ -189,43 +279,43 @@
         const courses = {
             'Administração': {
                 description: 'Organize, planeje e gerencie empresas, pessoas e recursos. Essencial para liderar projetos e equipes em qualquer setor.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Administracao'
+                image: 'https://napratica.org.br/wp-content/uploads/2018/09/curso-de-administra%C3%A7%C3%A3o.jpg'
             },
             'Comércio Exterior': {
                 description: 'Explore o mundo das importações e exportações. Aprenda sobre logística internacional, câmbio e leis que regem o mercado global.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Comercio+Exterior'
+                image: 'https://juvenilalves.com.br/wp-content/uploads/2022/01/img-servicos-01.jpg'
             },
             'Cuidados de Idosos': {
                 description: 'Especialização no cuidado, bem-estar e qualidade de vida da população idosa, incluindo assistência diária e atividades de lazer.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Cuidados+de+Idosos'
+                image: 'https://vivermelhordomiciliar.com.br/wp-content/uploads/2022/06/destaque2406.webp'
             },
             'Desenvolvimento de Sistemas': {
                 description: 'Crie e programe softwares, aplicativos e sistemas complexos. Ideal para quem adora lógica, códigos e resolver desafios tecnológicos.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Desenvolvimento+de+Sistemas'
+                image: 'https://wordpress-cms-ufbra-prod-assets.quero.space/uploads/2024/01/analise-e-desenvolvimento-de-sistemas.jpg'
             },
             'Informática para Internet': {
                 description: 'Construa sites, blogs e lojas virtuais. Desenvolva habilidades em design, programação web e otimização para a era digital.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Informatica+para+Internet'
+                image: 'https://www.bcmcursos.com.br/images/curso_21.jpg'
             },
             'Logística': {
                 description: 'Organize e gerencie o fluxo de produtos e informações, do fornecedor ao consumidor final. Essencial para otimizar processos e reduzir custos.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Logistica'
+                image: 'https://media.sankhya.com.br/wp-content/uploads/2017/11/distribuicao-e-logistica.png'
             },
             'Marketing': {
                 description: 'Crie estratégias para vender produtos e serviços. Analise o mercado, estude o comportamento do consumidor e promova marcas de sucesso.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Marketing'
+                image: 'https://marketingconteudo.com/wp-content/uploads/2020/06/metodologia-de-marketing-digital.png'
             },
             'Recursos Humanos': {
                 description: 'Cuide das pessoas dentro de uma empresa. Selecione, treine e motive equipes, garantindo um ambiente de trabalho harmonioso.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Recursos+Humanos'
+                image: 'https://beneficiocerto.com.br/wp-content/uploads/2021/08/Como-estruturar-o-setor-de-Recursos-Humanos-ideal-scaled-1.jpg'
             },
             'Segurança do Trabalho': {
                 description: 'Garanta a saúde e a segurança de todos os colaboradores em uma empresa. Elabore planos de prevenção e inspecione ambientes de risco.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Seguranca+do+Trabalho'
+                image: 'https://mardenefraga.adv.br/novo/wp-content/uploads/2024/01/seguranca-do-trabalho-conheca-seus-direitos.jpg'
             },
             'Serviços Jurídicos': {
                 description: 'Analise e interprete leis, documentos e contratos. Ofereça suporte em questões legais, auxiliando advogados e escritórios de advocacia.',
-                image: 'https://placehold.co/600x400/1e1e2d/66fcf1?text=Servicos+Juridicos'
+                image: 'https://facsur.net.br/wp-content/uploads/2025/03/curso_43.jpg'
             }
         };
 
@@ -335,41 +425,34 @@
         let currentQuestionIndex = 0;
         const quizScores = {};
         let userName = '';
+        let gameStage = 0; // 0: Primeiro Jogo (Minerador), 1: Jogo da Memória, 2: Jogo de Tiro
 
         const homeScreen = document.getElementById('home-screen');
+        const nameInputScreen = document.getElementById('name-input-screen');
+        const tutorialScreen = document.getElementById('tutorial-screen');
+        const gameScreen = document.getElementById('game-screen');
         const testScreen = document.getElementById('test-screen');
         const resultScreen = document.getElementById('result-screen');
         const questionContainer = document.getElementById('question-container');
         const questionCounter = document.getElementById('question-counter');
+        const tutorialTitle = document.getElementById('tutorial-title');
+        const tutorialText = document.getElementById('tutorial-text');
+        const gameTitle = document.getElementById('game-title');
+        const gameContent = document.getElementById('game-content');
+        let gameInstance;
 
         function showScreen(screenId) {
             homeScreen.classList.add('hidden');
+            nameInputScreen.classList.add('hidden');
+            tutorialScreen.classList.add('hidden');
+            gameScreen.classList.add('hidden');
             testScreen.classList.add('hidden');
             resultScreen.classList.add('hidden');
             document.getElementById(screenId).classList.remove('hidden');
         }
 
         function startTest() {
-            showScreen('test-screen');
-            renderNameInput();
-        }
-
-        function restartTest() {
-            currentQuestionIndex = 0;
-            for (const key in quizScores) {
-                delete quizScores[key];
-            }
-            userName = '';
-            showScreen('home-screen');
-        }
-
-        function renderNameInput() {
-            questionContainer.innerHTML = `
-                <h2 class="text-2xl font-bold font-orbitron mb-4 text-teal-300">Inicie a sua Missão!</h2>
-                <p class="mb-4">Para começar a sua jornada, digite seu nome de astronauta:</p>
-                <input type="text" id="username-input" class="input-text" placeholder="Seu nome">
-                <button class="button mt-4 w-full" id="start-mission-button" onclick="startMission()">Iniciar Missão</button>
-            `;
+            showScreen('name-input-screen');
             const startMissionButton = document.getElementById('start-mission-button');
             const usernameInput = document.getElementById('username-input');
             usernameInput.addEventListener('input', () => {
@@ -377,10 +460,60 @@
             });
             startMissionButton.disabled = true;
         }
-
+        
         function startMission() {
             userName = document.getElementById('username-input').value;
-            renderQuestion();
+            enterTutorial();
+        }
+
+        function restartTest() {
+            currentQuestionIndex = 0;
+            gameStage = 0;
+            for (const key in quizScores) {
+                delete quizScores[key];
+            }
+            userName = '';
+            showScreen('home-screen');
+        }
+
+        function enterTutorial() {
+            showScreen('tutorial-screen');
+            if (gameStage === 0) {
+                tutorialTitle.textContent = 'Tutorial: Minerador Espacial';
+                tutorialText.innerHTML = 'O jogo é uma parte importante da sua jornada. Use as <span class="text-teal-300">setas do teclado</span> para mover a sua nave e colete 5 asteroides. <br><br> <span class="text-yellow-400">Objetivo:</span> Colete todos os asteroides. <br> <span class="text-red-400">Cuidado:</span> Se colidir com um cometa, o jogo termina e você terá que tentar de novo.';
+            } else if (gameStage === 1) {
+                tutorialTitle.textContent = 'Tutorial: Memória Espacial';
+                tutorialText.innerHTML = 'Teste sua memória para combinar os pares de planetas! <br><br> <span class="text-yellow-400">Objetivo:</span> Encontre todos os pares de planetas iguais. <br> <span class="text-red-400">Cuidado:</span> Cada erro diminui seu tempo. Seja rápido!';
+            } else if (gameStage === 2) {
+                tutorialTitle.textContent = 'Tutorial: Caçador de Meteoros';
+                tutorialText.innerHTML = 'Sua nave está em perigo! <br><br> <span class="text-yellow-400">Objetivo:</span> Use as setas para mover a nave e a barra de espaço para atirar. Destrua 10 asteroides para completar a fase!';
+            }
+        }
+
+        function startGame() {
+            if (gameInstance) {
+                gameInstance.destroy(); // Limpa o jogo anterior
+            }
+            if (gameStage === 0) {
+                gameTitle.textContent = 'Colete os Asteroides!';
+                gameContent.innerHTML = `<canvas id="gameCanvas" width="500" height="500"></canvas>`;
+                gameInstance = new MinerGame('gameCanvas', () => {
+                    setTimeout(renderQuestion, 2000);
+                });
+            } else if (gameStage === 1) {
+                gameTitle.textContent = 'Memória Espacial';
+                gameContent.innerHTML = `<div id="memoryGameGrid" class="memory-game-grid"></div>`;
+                gameInstance = new MemoryGame('memoryGameGrid', () => {
+                    setTimeout(renderQuestion, 1000);
+                });
+            } else if (gameStage === 2) {
+                gameTitle.textContent = 'Caçador de Meteoros';
+                gameContent.innerHTML = `<canvas id="shooterCanvas" width="500" height="500"></canvas>`;
+                gameInstance = new ShooterGame('shooterCanvas', () => {
+                    setTimeout(renderQuestion, 2000);
+                });
+            }
+            showScreen('game-screen');
         }
 
         function renderQuestion() {
@@ -388,11 +521,10 @@
                 showResults();
                 return;
             }
-
+            showScreen('test-screen');
             const currentQuestion = quizQuestions[currentQuestionIndex];
             const imageHtml = `
                 <div class="opacity-70 mb-4 md:mb-0 md:w-1/2 md:flex-shrink-0 flex justify-center">
-                    <img src="https://placehold.co/600x400/1e1e2d/66fcf1?text=Ilustracao+Pergunta+${currentQuestionIndex + 1}" alt="Ilustração da Pergunta" class="result-image">
                 </div>
             `;
             const questionTextHtml = `<h2 class="text-2xl font-bold font-orbitron mb-4 text-teal-300">Pergunta ${currentQuestionIndex + 1}/${quizQuestions.length}</h2><p class="text-lg mb-6">${currentQuestion.question}</p>`;
@@ -451,15 +583,23 @@
                 quizScores[course] = (quizScores[course] || 0) + 1;
             });
 
-            // Adiciona a classe de seleção para um efeito visual rápido
             const buttons = questionContainer.querySelectorAll('.option-button');
             buttons.forEach(button => button.classList.remove('selected'));
             selectedButton.classList.add('selected');
 
-            // Avance para a próxima pergunta após um pequeno atraso
             setTimeout(() => {
                 currentQuestionIndex++;
-                renderQuestion();
+                if (currentQuestionIndex === 3) {
+                    gameStage = 1;
+                    enterTutorial();
+                } else if (currentQuestionIndex === 6) {
+                    gameStage = 2;
+                    enterTutorial();
+                } else if (currentQuestionIndex >= quizQuestions.length) {
+                    showResults();
+                } else {
+                    renderQuestion();
+                }
             }, 300); 
         }
 
@@ -480,6 +620,460 @@
             document.getElementById('course-name-2').textContent = secondChoice;
             document.getElementById('course-image-2').src = courses[secondChoice]?.image || '';
             document.getElementById('course-description-2').textContent = courses[secondChoice]?.description || 'N/A';
+        }
+
+        // --- Jogos ---
+
+        // Jogo 1: Minerador Espacial
+        class MinerGame {
+            constructor(canvasId, onComplete) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.onComplete = onComplete;
+                this.player = { x: this.canvas.width / 2, y: this.canvas.height / 2, size: 20, speed: 5, vx: 0, vy: 0 };
+                this.asteroids = [];
+                this.comets = [];
+                this.score = 0;
+                this.gameOver = false;
+                this.maxAsteroids = 5;
+                this.maxComets = 5;
+
+                this.boundKeyDown = this.handleKeyDown.bind(this);
+                this.boundKeyUp = this.handleKeyUp.bind(this);
+                this.boundGameLoop = this.gameLoop.bind(this);
+
+                this.init();
+            }
+
+            init() {
+                this.asteroids = [];
+                this.comets = [];
+                this.score = 0;
+                this.gameOver = false;
+                this.player.x = this.canvas.width / 2;
+                this.player.y = this.canvas.height / 2;
+                this.player.vx = 0;
+                this.player.vy = 0;
+
+                for (let i = 0; i < this.maxAsteroids; i++) {
+                    this.asteroids.push(this.createAsteroid());
+                }
+                document.addEventListener('keydown', this.boundKeyDown);
+                document.addEventListener('keyup', this.boundKeyUp);
+                this.gameLoop();
+            }
+            
+            destroy() {
+                document.removeEventListener('keydown', this.boundKeyDown);
+                document.removeEventListener('keyup', this.boundKeyUp);
+            }
+
+            drawPlayer() {
+                this.ctx.fillStyle = '#66fcf1';
+                this.ctx.beginPath();
+                this.ctx.moveTo(this.player.x, this.player.y - this.player.size);
+                this.ctx.lineTo(this.player.x - this.player.size * 0.866, this.player.y + this.player.size * 0.5);
+                this.ctx.lineTo(this.player.x + this.player.size * 0.866, this.player.y + this.player.size * 0.5);
+                this.ctx.closePath();
+                this.ctx.fill();
+            }
+
+            createAsteroid() {
+                return {
+                    x: Math.random() * this.canvas.width,
+                    y: Math.random() * this.canvas.height,
+                    size: 15 + Math.random() * 10,
+                    color: '#888'
+                };
+            }
+
+            createComet() {
+                const side = Math.floor(Math.random() * 4);
+                let x, y, vx, vy;
+                const speed = 2 + Math.random() * 3;
+                if (side === 0) { // Top
+                    x = Math.random() * this.canvas.width;
+                    y = -10;
+                    vx = (Math.random() - 0.5) * speed;
+                    vy = Math.random() * speed;
+                } else if (side === 1) { // Right
+                    x = this.canvas.width + 10;
+                    y = Math.random() * this.canvas.height;
+                    vx = -Math.random() * speed;
+                    vy = (Math.random() - 0.5) * speed;
+                } else if (side === 2) { // Bottom
+                    x = Math.random() * this.canvas.width;
+                    y = this.canvas.height + 10;
+                    vx = (Math.random() - 0.5) * speed;
+                    vy = -Math.random() * speed;
+                } else { // Left
+                    x = -10;
+                    y = Math.random() * this.canvas.height;
+                    vx = Math.random() * speed;
+                    vy = (Math.random() - 0.5) * speed;
+                }
+                return { x, y, size: 20 + Math.random() * 10, vx, vy, color: '#e53e3e' };
+            }
+
+            drawAsteroid(asteroid) {
+                this.ctx.fillStyle = asteroid.color;
+                this.ctx.beginPath();
+                this.ctx.arc(asteroid.x, asteroid.y, asteroid.size, 0, Math.PI * 2);
+                this.ctx.fill();
+            }
+
+            drawComet(comet) {
+                this.ctx.fillStyle = comet.color;
+                this.ctx.beginPath();
+                this.ctx.arc(comet.x, comet.y, comet.size, 0, Math.PI * 2);
+                this.ctx.fill();
+            }
+
+            update() {
+                if (this.gameOver || this.score >= this.maxAsteroids) return;
+
+                this.player.x += this.player.vx;
+                this.player.y += this.player.vy;
+
+                if (this.player.x < 0) this.player.x = 0;
+                if (this.player.x > this.canvas.width) this.player.x = this.canvas.width;
+                if (this.player.y < 0) this.player.y = 0;
+                if (this.player.y > this.canvas.height) this.player.y = this.canvas.height;
+
+                this.comets.forEach(comet => {
+                    comet.x += comet.vx;
+                    comet.y += comet.vy;
+                });
+                
+                this.comets = this.comets.filter(comet => comet.x > -50 && comet.x < this.canvas.width + 50 && comet.y > -50 && comet.y < this.canvas.height + 50);
+
+                if (this.comets.length < this.maxComets && Math.random() < 0.02) {
+                    this.comets.push(this.createComet());
+                }
+
+                this.asteroids.forEach((asteroid, aIndex) => {
+                    const distance = Math.sqrt((this.player.x - asteroid.x) ** 2 + (this.player.y - asteroid.y) ** 2);
+                    if (distance < this.player.size + asteroid.size) {
+                        this.score++;
+                        this.asteroids.splice(aIndex, 1);
+                        if (this.score < this.maxAsteroids) {
+                            this.asteroids.push(this.createAsteroid());
+                        }
+                    }
+                });
+
+                this.comets.forEach(comet => {
+                    const distance = Math.sqrt((this.player.x - comet.x) ** 2 + (this.player.y - comet.y) ** 2);
+                    if (distance < this.player.size + comet.size) {
+                        this.gameOver = true;
+                    }
+                });
+            }
+
+            draw() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.drawPlayer();
+                this.asteroids.forEach(this.drawAsteroid.bind(this));
+                this.comets.forEach(this.drawComet.bind(this));
+
+                this.ctx.fillStyle = '#fff';
+                this.ctx.font = '20px Orbitron';
+                this.ctx.textAlign = 'left';
+                this.ctx.fillText(`Asteroides: ${this.score}/${this.maxAsteroids}`, 10, 30);
+                
+                if (this.gameOver) {
+                    this.ctx.fillStyle = 'rgba(255, 0, 0, 0.7)';
+                    this.ctx.font = '40px Orbitron';
+                    this.ctx.textAlign = 'center';
+                    this.ctx.fillText('Fim de Jogo!', this.canvas.width / 2, this.canvas.height / 2);
+                    setTimeout(() => this.init(), 2000);
+                }
+
+                if (this.score >= this.maxAsteroids) {
+                    this.ctx.fillStyle = 'rgba(102, 252, 241, 0.7)';
+                    this.ctx.font = '40px Orbitron';
+                    this.ctx.textAlign = 'center';
+                    this.ctx.fillText('Missão Cumprida!', this.canvas.width / 2, this.canvas.height / 2);
+                    this.destroy();
+                    this.onComplete();
+                }
+            }
+
+            gameLoop() {
+                if (this.gameOver || this.score >= this.maxAsteroids) return;
+                this.update();
+                this.draw();
+                requestAnimationFrame(this.boundGameLoop);
+            }
+            
+            handleKeyDown(e) {
+                if (this.gameOver) return;
+                const speed = this.player.speed;
+                if (e.key === 'ArrowUp') this.player.vy = -speed;
+                else if (e.key === 'ArrowDown') this.player.vy = speed;
+                else if (e.key === 'ArrowLeft') this.player.vx = -speed;
+                else if (e.key === 'ArrowRight') this.player.vx = speed;
+            }
+
+            handleKeyUp(e) {
+                if (e.key === 'ArrowUp' || e.key === 'ArrowDown') this.player.vy = 0;
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.player.vx = 0;
+            }
+        }
+
+        // Jogo 2: Jogo da Memória
+        class MemoryGame {
+            constructor(containerId, onComplete) {
+                this.container = document.getElementById(containerId);
+                this.onComplete = onComplete;
+                this.cards = [];
+                this.flippedCards = [];
+                this.matchedPairs = 0;
+                this.canFlip = true;
+                this.init();
+            }
+
+            init() {
+                this.cards = [];
+                this.flippedCards = [];
+                this.matchedPairs = 0;
+                this.canFlip = true;
+                this.container.innerHTML = '';
+                const images = ['🌎', '🌕', '🪐', '☄️', '🌌', '🚀', '🔭', '👽'];
+                const cardPairs = [...images, ...images];
+                this.shuffle(cardPairs);
+                
+                cardPairs.forEach(symbol => {
+                    const card = document.createElement('div');
+                    card.classList.add('memory-card');
+                    card.innerHTML = `
+                        <div class="memory-card-inner">
+                            <div class="memory-card-front"></div>
+                            <div class="memory-card-back">
+                                <span class="text-white">${symbol}</span>
+                            </div>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => this.flipCard(card));
+                    this.container.appendChild(card);
+                    this.cards.push(card);
+                });
+            }
+
+            destroy() {
+                // No need to remove event listeners as the container is cleared
+            }
+
+            shuffle(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            flipCard(card) {
+                if (!this.canFlip || card.classList.contains('flipped')) return;
+
+                card.classList.add('flipped');
+                this.flippedCards.push(card);
+
+                if (this.flippedCards.length === 2) {
+                    this.canFlip = false;
+                    this.checkForMatch();
+                }
+            }
+
+            checkForMatch() {
+                const [firstCard, secondCard] = this.flippedCards;
+                const isMatch = firstCard.querySelector('.memory-card-back span').textContent === secondCard.querySelector('.memory-card-back span').textContent;
+
+                if (isMatch) {
+                    firstCard.removeEventListener('click', this.flipCard);
+                    secondCard.removeEventListener('click', this.flipCard);
+                    this.matchedPairs++;
+                    this.resetBoard();
+                    if (this.matchedPairs === this.cards.length / 2) {
+                        this.onComplete();
+                    }
+                } else {
+                    setTimeout(() => {
+                        firstCard.classList.remove('flipped');
+                        secondCard.classList.remove('flipped');
+                        this.resetBoard();
+                    }, 1000);
+                }
+            }
+
+            resetBoard() {
+                this.flippedCards = [];
+                this.canFlip = true;
+            }
+        }
+
+        // Jogo 3: Jogo de Tiro em Asteroides
+        class ShooterGame {
+            constructor(canvasId, onComplete) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.onComplete = onComplete;
+                this.player = { x: this.canvas.width / 2, y: this.canvas.height - 40, size: 20, speed: 7, vx: 0 };
+                this.asteroids = [];
+                this.bullets = [];
+                this.score = 0;
+                this.gameOver = false;
+                this.targetScore = 10;
+
+                this.boundKeyDown = this.handleKeyDown.bind(this);
+                this.boundKeyUp = this.handleKeyUp.bind(this);
+                this.boundGameLoop = this.gameLoop.bind(this);
+                
+                this.init();
+            }
+
+            init() {
+                this.asteroids = [];
+                this.bullets = [];
+                this.score = 0;
+                this.gameOver = false;
+                this.player.x = this.canvas.width / 2;
+                this.player.y = this.canvas.height - 40;
+                this.player.vx = 0;
+
+                document.addEventListener('keydown', this.boundKeyDown);
+                document.addEventListener('keyup', this.boundKeyUp);
+                this.gameLoop();
+            }
+
+            destroy() {
+                document.removeEventListener('keydown', this.boundKeyDown);
+                document.removeEventListener('keyup', this.boundKeyUp);
+            }
+
+            drawPlayer() {
+                this.ctx.fillStyle = '#66fcf1';
+                this.ctx.beginPath();
+                this.ctx.moveTo(this.player.x, this.player.y - this.player.size);
+                this.ctx.lineTo(this.player.x - this.player.size * 0.866, this.player.y + this.player.size * 0.5);
+                this.ctx.lineTo(this.player.x + this.player.size * 0.866, this.player.y + this.player.size * 0.5);
+                this.ctx.closePath();
+                this.ctx.fill();
+            }
+
+            createAsteroid() {
+                return {
+                    x: Math.random() * this.canvas.width,
+                    y: -10,
+                    size: 15 + Math.random() * 10,
+                    speed: 1 + Math.random() * 2,
+                    color: '#888'
+                };
+            }
+
+            createBullet() {
+                this.bullets.push({
+                    x: this.player.x,
+                    y: this.player.y - this.player.size,
+                    size: 5,
+                    speed: 10,
+                    color: '#ffc107'
+                });
+            }
+
+            update() {
+                if (this.gameOver || this.score >= this.targetScore) return;
+
+                this.player.x += this.player.vx;
+                if (this.player.x < 0) this.player.x = 0;
+                if (this.player.x > this.canvas.width) this.player.x = this.canvas.width;
+
+                if (Math.random() < 0.02) {
+                    this.asteroids.push(this.createAsteroid());
+                }
+
+                this.asteroids.forEach(a => a.y += a.speed);
+                this.bullets.forEach(b => b.y -= b.speed);
+                
+                this.asteroids = this.asteroids.filter(a => a.y < this.canvas.height + 20);
+                this.bullets = this.bullets.filter(b => b.y > -20);
+                
+                // Colisão
+                this.bullets.forEach((bullet, bIndex) => {
+                    this.asteroids.forEach((asteroid, aIndex) => {
+                        const distance = Math.sqrt((bullet.x - asteroid.x)**2 + (bullet.y - asteroid.y)**2);
+                        if (distance < bullet.size + asteroid.size) {
+                            this.bullets.splice(bIndex, 1);
+                            this.asteroids.splice(aIndex, 1);
+                            this.score++;
+                        }
+                    });
+                });
+                
+                // Game over por colisão do asteroide com a nave
+                this.asteroids.forEach(asteroid => {
+                    const distance = Math.sqrt((this.player.x - asteroid.x)**2 + (this.player.y - asteroid.y)**2);
+                    if (distance < this.player.size + asteroid.size) {
+                        this.gameOver = true;
+                    }
+                });
+            }
+
+            draw() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.drawPlayer();
+                this.asteroids.forEach(a => {
+                    this.ctx.fillStyle = a.color;
+                    this.ctx.beginPath();
+                    this.ctx.arc(a.x, a.y, a.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                });
+                this.bullets.forEach(b => {
+                    this.ctx.fillStyle = b.color;
+                    this.ctx.beginPath();
+                    this.ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                });
+                
+                this.ctx.fillStyle = '#fff';
+                this.ctx.font = '20px Orbitron';
+                this.ctx.textAlign = 'left';
+                this.ctx.fillText(`Asteroides Destruídos: ${this.score}/${this.targetScore}`, 10, 30);
+                
+                if (this.gameOver) {
+                    this.ctx.fillStyle = 'rgba(255, 0, 0, 0.7)';
+                    this.ctx.font = '40px Orbitron';
+                    this.ctx.textAlign = 'center';
+                    this.ctx.fillText('Fim de Jogo!', this.canvas.width / 2, this.canvas.height / 2);
+                    setTimeout(() => this.init(), 2000);
+                }
+
+                if (this.score >= this.targetScore) {
+                    this.ctx.fillStyle = 'rgba(102, 252, 241, 0.7)';
+                    this.ctx.font = '40px Orbitron';
+                    this.ctx.textAlign = 'center';
+                    this.ctx.fillText('Missão Cumprida!', this.canvas.width / 2, this.canvas.height / 2);
+                    this.destroy();
+                    this.onComplete();
+                }
+            }
+            
+            gameLoop() {
+                if (this.gameOver || this.score >= this.targetScore) return;
+                this.update();
+                this.draw();
+                requestAnimationFrame(this.boundGameLoop);
+            }
+
+            handleKeyDown(e) {
+                if (this.gameOver) return;
+                const speed = this.player.speed;
+                if (e.key === 'ArrowLeft') this.player.vx = -speed;
+                else if (e.key === 'ArrowRight') this.player.vx = speed;
+                else if (e.key === ' ') this.createBullet();
+            }
+
+            handleKeyUp(e) {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.player.vx = 0;
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
