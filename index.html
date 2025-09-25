@@ -192,7 +192,7 @@
         <div class="card">
             <h1 class="title">Missão Vocação</h1>
             <p class="text-lg mb-6">
-                Bem-vindo(a) ao seu simulador de descoberta de carreira! Prepare-se para uma jornada espacial onde cada escolha o levará a um destino profissional único. Responda às perguntas e descubra qual curso técnico combina mais com você.
+                Bem-vindo(a) ao seu simulador de descoberta do seu curso! Prepare-se para uma jornada espacial onde cada escolha o levará a um destino profissional único. Responda às perguntas e descubra qual curso técnico combina mais com você.
             </p>
             <button class="button" onclick="startTest()">Iniciar Missão</button>
             <div class="mt-8 opacity-70 flex justify-center">
@@ -321,63 +321,63 @@
 
         const quizQuestions = [
             {
-                question: 'Qual ambiente de trabalho te atrai mais?',
+                question: 'Qual ambiente te atrai mais?',
                 options: [
-                    { text: 'Um escritório onde eu possa organizar tarefas e gerenciar pessoas.', courses: ['Administração', 'Recursos Humanos'] },
-                    { text: 'Um ambiente dinâmico, negociando com pessoas de outros países.', courses: ['Comércio Exterior'] },
-                    { text: 'Um local onde eu possa cuidar e ajudar pessoas mais velhas.', courses: ['Cuidados de Idosos'] },
-                    { text: 'Um espaço tranquilo para focar em lógica e resolver problemas.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
-                    { text: 'Um escritório onde eu possa planejar o transporte de produtos.', courses: ['Logística'] },
+                    { text: 'Um ambiente organizado e que tenha interação interpessoal.', courses: ['Administração', 'Recursos Humanos'] },
+                    { text: 'Um ambiente dinâmico, com interesse fora do país.', courses: ['Comércio Exterior'] },
+                    { text: 'Um ambiente onde eu possa atuar ajudando pessoas.', courses: ['Cuidados de Idosos'] },
+                    { text: 'Um espaço tranquilo para focar em resolver problemas.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'Um ambiente sucegado onde eu possa fazer planejamentos futuros.', courses: ['Logística'] },
                 ],
             },
             {
                 question: 'Seu amigo precisa de ajuda. Você prefere...',
                 options: [
                     { text: 'Ajudar a organizar o trabalho dele e dividir as tarefas.', courses: ['Administração'] },
-                    { text: 'Pesquisar o melhor preço e onde comprar o material necessário para ele.', courses: ['Comércio Exterior', 'Logística'] },
+                    { text: 'Fazer pesquisas que possam ajudar ou sejam necessárias para ele.', courses: ['Comércio Exterior', 'Logística'] },
                     { text: 'Ouvir e dar apoio emocional, ajudando a encontrar uma solução pessoal.', courses: ['Cuidados de Idosos', 'Recursos Humanos'] },
-                    { text: 'Ajudar a criar um programa que automatize a tarefa dele.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
-                    { text: 'Analisar e dar um parecer sobre a legalidade de uma situação.', courses: ['Serviços Jurídicos'] },
+                    { text: 'Ajudar a criar algo que resolva o problema  dele.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'Analisar e dar um parecer sobre os prós e contras sobre determinada ações e problemas.', courses: ['Serviços Jurídicos'] },
                 ],
             },
             {
                 question: 'Qual atividade de lazer você prefere?',
                 options: [
-                    { text: 'Planejar uma viagem, organizando todos os detalhes do roteiro.', courses: ['Administração', 'Logística'] },
+                    { text: 'Viajar de acordo com que planejou.', courses: ['Administração', 'Logística'] },
                     { text: 'Criar uma estratégia para um jogo online com seus amigos.', courses: ['Marketing', 'Segurança do Trabalho'] },
-                    { text: 'Ajudar a montar um evento de caridade para uma causa importante.', courses: ['Recursos Humanos', 'Cuidados de Idosos'] },
-                    { text: 'Passar horas montando um quebra-cabeça complexo.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
-                    { text: 'Ler sobre a história de civilizações antigas e como as leis evoluíram.', courses: ['Serviços Jurídicos'] },
+                    { text: 'Ajudar em eventos como voluntário.', courses: ['Recursos Humanos', 'Cuidados de Idosos'] },
+                    { text: 'Passar horas jogando jogos de tabuleiro.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'Ler histórias.', courses: ['Serviços Jurídicos'] },
                 ],
             },
             {
                 question: 'O que te deixa mais satisfeito?',
                 options: [
-                    { text: 'Ver um plano bem-sucedido e organizado, sem erros.', courses: ['Administração', 'Logística'] },
+                    { text: 'Ver um planejamento bem-sucedido, sem erros.', courses: ['Administração', 'Logística'] },
                     { text: 'Conseguir convencer alguém de uma ideia que você acredita.', courses: ['Marketing'] },
                     { text: 'Ajudar a resolver um conflito entre duas pessoas.', courses: ['Recursos Humanos'] },
-                    { text: 'Criar algo do zero que funcione perfeitamente, como um robô ou um site.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
-                    { text: 'Garantir que um ambiente seja seguro para todos.', courses: ['Segurança do Trabalho'] },
+                    { text: 'Criar algo do zero que funcione perfeitamente.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'Garantir que entre uma roda de amigos o ambiente seja seguro e confortável.', courses: ['Segurança do Trabalho'] },
                 ],
             },
             {
                 question: 'Você se imagina lidando com...',
                 options: [
-                    { text: 'Balanços financeiros e projeções de mercado.', courses: ['Administração', 'Comércio Exterior'] },
-                    { text: 'Pacotes e rotas de entrega.', courses: ['Logística'] },
-                    { text: 'Plataformas e softwares de programação.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
-                    { text: 'Campanhas publicitárias e mídias sociais.', courses: ['Marketing'] },
-                    { text: 'Processos e leis.', courses: ['Serviços Jurídicos'] },
+                    { text: 'Questões financeiras futuramente.', courses: ['Administração', 'Comércio Exterior'] },
+                    { text: 'Trabalho de entregas.', courses: ['Logística'] },
+                    { text: 'Área digital.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'As redes sociais.', courses: ['Marketing'] },
+                    { text: 'Defesa de pessoas.', courses: ['Serviços Jurídicos'] },
                 ],
             },
             {
                 question: 'Qual a sua reação diante de um problema?',
                 options: [
-                    { text: 'Planejo uma solução passo a passo, organizando a equipe.', courses: ['Administração'] },
+                    { text: 'Planejo uma solução passo a passo, organizando quem faz parte.', courses: ['Administração'] },
                     { text: 'Estudo a situação para encontrar a origem e evitar que aconteça de novo.', courses: ['Segurança do Trabalho'] },
-                    { text: 'Busco na internet por códigos ou soluções prontas que possam ajudar.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
-                    { text: 'Analiso a comunicação para encontrar o ponto de falha e melhorar o engajamento.', courses: ['Marketing'] },
-                    { text: 'Verifico se não há nenhuma regra ou lei que possa ser aplicada para resolver.', courses: ['Serviços Jurídicos'] },
+                    { text: 'Busco na internet porsoluções que possam me ajudar.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'Resolvo o problema a partir da comunicação.', courses: ['Marketing'] },
+                    { text: 'Verifico se não há nenhuma norma que possa me ajudar na solução do problema.', courses: ['Serviços Jurídicos'] },
                 ],
             },
             {
@@ -385,17 +385,17 @@
                 options: [
                     { text: 'Ser o líder, delegando tarefas e garantindo o sucesso.', courses: ['Administração', 'Recursos Humanos'] },
                     { text: 'O especialista, trazendo conhecimento técnico e de dados.', courses: ['Comércio Exterior', 'Desenvolvimento de Sistemas'] },
-                    { text: 'O criativo, pensando em novas ideias e como apresentá-las ao público.', courses: ['Marketing', 'Informática para Internet'] },
-                    { text: 'O planejador, organizando a entrega e o cronograma do projeto.', courses: ['Logística'] },
-                    { text: 'O conselheiro, garantindo que todos se sintam bem e valorizados.', courses: ['Cuidados de Idosos', 'Serviços Jurídicos'] },
+                    { text: 'O criativo, pensando em novas ideias e como apresentá-las.', courses: ['Marketing', 'Informática para Internet'] },
+                    { text: 'O planejador, organizando o cronograma do projeto.', courses: ['Logística'] },
+                    { text: 'O conselheiro, garantindo que todos se sintam valorizados.', courses: ['Cuidados de Idosos', 'Serviços Jurídicos'] },
                 ],
             },
             {
                 question: 'Você prefere aprender sobre:',
                 options: [
-                    { text: 'Como gerir o dinheiro e os recursos de uma empresa.', courses: ['Administração'] },
-                    { text: 'Como as diferentes culturas e mercados interagem globalmente.', courses: ['Comércio Exterior', 'Logística'] },
-                    { text: 'Novas tecnologias e linguagens de programação.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
+                    { text: 'Como gereniciar dinheiro e os recursos de onde voe está.', courses: ['Administração'] },
+                    { text: 'Como as diferentes culturas e mercado de trabalho internacional interagem.', courses: ['Comércio Exterior', 'Logística'] },
+                    { text: 'Novas tecnologias.', courses: ['Desenvolvimento de Sistemas', 'Informática para Internet'] },
                     { text: 'Como analisar dados e criar estratégias para vendas.', courses: ['Marketing'] },
                     { text: 'As leis e direitos dos cidadãos.', courses: ['Serviços Jurídicos'] },
                 ],
